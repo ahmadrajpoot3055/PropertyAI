@@ -1,0 +1,114 @@
+{% extends "base.html" %}
+
+{% block title %}Sign In / Register - Smart Predictor{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center align-items-center fade-in" style="min-height: 70vh;">
+    <div class="col-md-6 col-lg-5">
+        <div class="glass-card">
+            
+            <div class="text-center mb-4">
+                <h2 class="fw-bold mb-2">Welcome to SmartPredict</h2>
+                <p class="text-muted small">Analyze property investment returns using advanced ML forecasts.</p>
+            </div>
+
+            <!-- Tab Navigation for Login and Registration -->
+            <ul class="nav nav-pills nav-fill mb-4 p-1 bg-dark rounded-pill border border-secondary border-opacity-10" id="authTabs" role="tablist">
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link active rounded-pill py-2" id="login-tab" data-bs-toggle="tab" data-bs-target="#login-pane" type="button" role="tab" aria-controls="login-pane" aria-selected="true">
+                        <i class="fa-solid fa-right-to-bracket me-1"></i>Sign In
+                    </button>
+                </li>
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link rounded-pill py-2" id="register-tab" data-bs-toggle="tab" data-bs-target="#register-pane" type="button" role="tab" aria-controls="register-pane" aria-selected="false">
+                        <i class="fa-solid fa-user-plus me-1"></i>Sign Up
+                    </button>
+                </li>
+            </ul>
+
+            <!-- Tab Content -->
+            <div class="tab-content" id="authTabsContent">
+                
+                <!-- Sign In Pane -->
+                <div class="tab-pane fade show active" id="login-pane" role="tabpanel" aria-labelledby="login-tab">
+                    <form action="{{ url_for('login') }}" method="POST">
+                        <input type="hidden" name="action" value="login">
+                        
+                        <div class="mb-3">
+                            <label for="login-username" class="form-label">Username</label>
+                            <div class="input-group">
+                                <span class="input-group-text bg-dark border-secondary border-opacity-10 text-secondary"><i class="fa-solid fa-user"></i></span>
+                                <input type="text" class="form-control form-control-custom" id="login-username" name="username" placeholder="Enter username" required autocomplete="username">
+                            </div>
+                        </div>
+                        
+                        <div class="mb-4">
+                            <label for="login-password" class="form-label">Password</label>
+                            <div class="input-group">
+                                <span class="input-group-text bg-dark border-secondary border-opacity-10 text-secondary"><i class="fa-solid fa-key"></i></span>
+                                <input type="password" class="form-control form-control-custom" id="login-password" name="password" placeholder="Enter password" required autocomplete="current-password">
+                            </div>
+                        </div>
+                        
+                        <button type="submit" class="btn btn-primary-grad w-100 py-2">
+                            <i class="fa-solid fa-arrow-right-to-bracket me-1"></i>Sign In
+                        </button>
+                    </form>
+                </div>
+
+                <!-- Sign Up Pane -->
+                <div class="tab-pane fade" id="register-pane" role="tabpanel" aria-labelledby="register-tab">
+                    <form action="{{ url_for('login') }}" method="POST">
+                        <input type="hidden" name="action" value="register">
+                        
+                        <div class="mb-3">
+                            <label for="register-username" class="form-label">Create Username</label>
+                            <div class="input-group">
+                                <span class="input-group-text bg-dark border-secondary border-opacity-10 text-secondary"><i class="fa-solid fa-user-plus"></i></span>
+                                <input type="text" class="form-control form-control-custom" id="register-username" name="username" placeholder="Username (min 4 chars)" required autocomplete="username" minlength="4">
+                            </div>
+                        </div>
+                        
+                        <div class="mb-3">
+                            <label for="register-password" class="form-label">Password</label>
+                            <div class="input-group">
+                                <span class="input-group-text bg-dark border-secondary border-opacity-10 text-secondary"><i class="fa-solid fa-lock"></i></span>
+                                <input type="password" class="form-control form-control-custom" id="register-password" name="password" placeholder="Password (min 6 chars)" required autocomplete="new-password" minlength="6">
+                            </div>
+                        </div>
+
+                        <div class="mb-4">
+                            <label for="register-confirm-password" class="form-label">Confirm Password</label>
+                            <div class="input-group">
+                                <span class="input-group-text bg-dark border-secondary border-opacity-10 text-secondary"><i class="fa-solid fa-lock-open"></i></span>
+                                <input type="password" class="form-control form-control-custom" id="register-confirm-password" name="confirm_password" placeholder="Confirm password" required autocomplete="new-password" minlength="6">
+                            </div>
+                        </div>
+                        
+                        <button type="submit" class="btn btn-primary-grad w-100 py-2">
+                            <i class="fa-solid fa-user-plus me-1"></i>Register & Log In
+                        </button>
+                    </form>
+                </div>
+
+            </div>
+
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_scripts %}
+<script>
+    // Retain selected tab on validation errors if page reloads
+    document.addEventListener("DOMContentLoaded", function () {
+        const hash = window.location.hash;
+        if (hash === '#register') {
+            const triggerEl = document.querySelector('#register-tab');
+            if (triggerEl) {
+                bootstrap.Tab.getInstance(triggerEl) || new bootstrap.Tab(triggerEl).show();
+            }
+        }
+    });
+</script>
+{% endblock %}

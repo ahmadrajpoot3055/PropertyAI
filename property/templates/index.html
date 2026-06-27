@@ -1,0 +1,115 @@
+{% extends "base.html" %}
+
+{% block title %}Investment Predictor - Smart Real Estate{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center fade-in">
+    <div class="col-lg-8">
+        
+        <!-- Hero Title Section -->
+        <div class="text-center mb-5">
+            <h1 class="hero-title mb-2">Smart Real Estate Investment Predictor</h1>
+            <p class="text-secondary col-md-10 mx-auto">
+                Evaluate property indicators with a Machine Learning model. Fill in the parameters below to determine if the property represents a <strong>Good</strong>, <strong>Fair</strong>, or <strong>Poor</strong> investment tier.
+            </p>
+        </div>
+
+        <div class="glass-card">
+            <h3 class="card-title text-center text-md-start">
+                <i class="fa-solid fa-calculator text-primary me-2"></i>Analyze Property Metrics
+            </h3>
+            
+            <form action="{{ url_for('predict') }}" method="POST" class="needs-validation" novalidate>
+                <div class="row g-4">
+                    
+                    <!-- Location Score -->
+                    <div class="col-md-6">
+                        <label for="location_score" class="form-label d-flex justify-content-between">
+                            <span>Location Score (1.0 - 10.0)</span>
+                            <span class="text-secondary"><i class="fa-solid fa-circle-info tooltip-info" data-bs-toggle="tooltip" data-bs-placement="top" title="Composite rating of school quality, accessibility, walkability, and neighborhood demand."></i></span>
+                        </label>
+                        <input type="number" step="0.1" min="1.0" max="10.0" class="form-control form-control-custom" id="location_score" name="location_score" placeholder="e.g. 8.5" required>
+                        <div class="invalid-feedback">Please enter a score between 1.0 and 10.0.</div>
+                    </div>
+
+                    <!-- Square Footage -->
+                    <div class="col-md-6">
+                        <label for="square_footage" class="form-label d-flex justify-content-between">
+                            <span>Square Footage (500 - 5,000 sqft)</span>
+                            <span class="text-secondary"><i class="fa-solid fa-circle-info tooltip-info" data-bs-toggle="tooltip" data-bs-placement="top" title="Total habitable interior space of the property."></i></span>
+                        </label>
+                        <input type="number" step="1" min="500" max="5000" class="form-control form-control-custom" id="square_footage" name="square_footage" placeholder="e.g. 2400" required>
+                        <div class="invalid-feedback">Please enter square footage between 500 and 5,000 sqft.</div>
+                    </div>
+
+                    <!-- Crime Rate -->
+                    <div class="col-md-6">
+                        <label for="crime_rate" class="form-label d-flex justify-content-between">
+                            <span>Crime Rate (0.0 - 10.0)</span>
+                            <span class="text-secondary"><i class="fa-solid fa-circle-info tooltip-info" data-bs-toggle="tooltip" data-bs-placement="top" title="Neighborhood safety index. 0 represents extremely safe, while 10 indicates higher relative crime rates."></i></span>
+                        </label>
+                        <input type="number" step="0.1" min="0.0" max="10.0" class="form-control form-control-custom" id="crime_rate" name="crime_rate" placeholder="e.g. 1.2" required>
+                        <div class="invalid-feedback">Please enter a rate between 0.0 and 10.0.</div>
+                    </div>
+
+                    <!-- Price per Sqft -->
+                    <div class="col-md-6">
+                        <label for="price_per_sqft" class="form-label d-flex justify-content-between">
+                            <span>Price per Sqft ($100 - $1,000)</span>
+                            <span class="text-secondary"><i class="fa-solid fa-circle-info tooltip-info" data-bs-toggle="tooltip" data-bs-placement="top" title="Calculated as selling price divided by square footage. Indicates if the listing is overvalued or a bargain."></i></span>
+                        </label>
+                        <div class="input-group">
+                            <span class="input-group-text bg-dark border-secondary border-opacity-10 text-secondary">$</span>
+                            <input type="number" step="1" min="100" max="1000" class="form-control form-control-custom" id="price_per_sqft" name="price_per_sqft" placeholder="e.g. 350" required>
+                            <div class="invalid-feedback">Please enter price per sqft between $100 and $1,000.</div>
+                        </div>
+                    </div>
+
+                    <!-- Macroeconomic Index -->
+                    <div class="col-12">
+                        <label for="macroeconomic_index" class="form-label d-flex justify-content-between">
+                            <span>Macroeconomic Index (1.0 - 10.0)</span>
+                            <span class="text-secondary"><i class="fa-solid fa-circle-info tooltip-info" data-bs-toggle="tooltip" data-bs-placement="top" title="Broader economy health. Factors in local job growth, inflation rate, interest trends, and development metrics."></i></span>
+                        </label>
+                        <input type="number" step="0.1" min="1.0" max="10.0" class="form-control form-control-custom" id="macroeconomic_index" name="macroeconomic_index" placeholder="e.g. 6.8" required>
+                        <div class="invalid-feedback">Please enter an index between 1.0 and 10.0.</div>
+                    </div>
+
+                </div>
+
+                <div class="text-center mt-5">
+                    <button type="submit" class="btn btn-primary-grad btn-lg px-5">
+                        <i class="fa-solid fa-wand-magic-sparkles me-2"></i>Evaluate Investment Rating
+                    </button>
+                </div>
+            </form>
+        </div>
+
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_scripts %}
+<script>
+    // Initialize tooltips and form validation
+    document.addEventListener("DOMContentLoaded", function () {
+        // Tooltips
+        const tooltipTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="tooltip"]'));
+        tooltipTriggerList.map(function (tooltipTriggerEl) {
+            return new bootstrap.Tooltip(tooltipTriggerEl);
+        });
+
+        // Form Validation Bootstrap
+        const forms = document.querySelectorAll('.needs-validation');
+        Array.prototype.slice.call(forms).forEach(function (form) {
+            form.addEventListener('submit', function (event) {
+                if (!form.checkValidity()) {
+                    event.preventDefault();
+                    event.stopPropagation();
+                }
+                form.classList.add('was-validated');
+            }, false);
+        });
+    });
+</script>
+{% endblock %}

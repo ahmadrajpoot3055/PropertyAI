@@ -1,0 +1,122 @@
+{% extends "base.html" %}
+
+{% block title %}Prediction Dashboard - Smart Real Estate{% endblock %}
+
+{% block content %}
+<div class="fade-in">
+    
+    <div class="row align-items-center mb-4">
+        <div class="col-md-8">
+            <h1 class="hero-title mb-1"><i class="fa-solid fa-chart-pie text-primary me-2"></i>User Dashboard</h1>
+            <p class="text-secondary mb-0">Track and review past property evaluations and ML model predictions.</p>
+        </div>
+        <div class="col-md-4 text-md-end mt-3 mt-md-0">
+            <a href="{{ url_for('home') }}" class="btn btn-primary-grad px-4">
+                <i class="fa-solid fa-calculator me-2"></i>New Valuation
+            </a>
+        </div>
+    </div>
+
+    <!-- Quick Stats Cards Row -->
+    <div class="row g-3 mb-4">
+        <!-- Total Evaluations -->
+        <div class="col-6 col-lg-3">
+            <div class="glass-card p-3 d-flex align-items-center justify-content-between">
+                <div>
+                    <h5 class="text-secondary small text-uppercase mb-1">Total Checked</h5>
+                    <h3 class="fw-bold mb-0">{{ stats.total }}</h3>
+                </div>
+                <div class="fs-2 text-primary opacity-50"><i class="fa-solid fa-database"></i></div>
+            </div>
+        </div>
+        <!-- Good Rated -->
+        <div class="col-6 col-lg-3">
+            <div class="glass-card p-3 d-flex align-items-center justify-content-between">
+                <div>
+                    <h5 class="text-secondary small text-uppercase mb-1">Good Rated</h5>
+                    <h3 class="fw-bold mb-0 text-success">{{ stats.good }}</h3>
+                </div>
+                <div class="fs-2 text-success opacity-50"><i class="fa-solid fa-circle-check"></i></div>
+            </div>
+        </div>
+        <!-- Fair Rated -->
+        <div class="col-6 col-lg-3">
+            <div class="glass-card p-3 d-flex align-items-center justify-content-between">
+                <div>
+                    <h5 class="text-secondary small text-uppercase mb-1">Fair Rated</h5>
+                    <h3 class="fw-bold mb-0 text-warning">{{ stats.fair }}</h3>
+                </div>
+                <div class="fs-2 text-warning opacity-50"><i class="fa-solid fa-circle-minus"></i></div>
+            </div>
+        </div>
+        <!-- Poor Rated -->
+        <div class="col-6 col-lg-3">
+            <div class="glass-card p-3 d-flex align-items-center justify-content-between">
+                <div>
+                    <h5 class="text-secondary small text-uppercase mb-1">Poor Rated</h5>
+                    <h3 class="fw-bold mb-0 text-danger">{{ stats.poor }}</h3>
+                </div>
+                <div class="fs-2 text-danger opacity-50"><i class="fa-solid fa-triangle-exclamation"></i></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Logs Table -->
+    <div class="glass-card p-0 overflow-hidden">
+        <div class="p-4 border-bottom border-secondary border-opacity-10 d-flex justify-content-between align-items-center">
+            <h5 class="fw-bold mb-0"><i class="fa-solid fa-clock-rotate-left me-2 text-secondary"></i>Historical Records</h5>
+            <span class="badge bg-secondary bg-opacity-25 rounded-pill">{{ logs|length }} entries</span>
+        </div>
+
+        {% if logs %}
+        <div class="table-responsive">
+            <table class="table table-custom table-hover">
+                <thead>
+                    <tr>
+                        <th scope="col">Date & Time</th>
+                        <th scope="col">Location Score</th>
+                        <th scope="col">Square Footage</th>
+                        <th scope="col">Crime Rate</th>
+                        <th scope="col">Price / Sqft</th>
+                        <th scope="col">Macro Index</th>
+                        <th scope="col" class="text-center">ML Rating</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for log in logs %}
+                    <tr>
+                        <td>
+                            <i class="fa-regular fa-calendar-days me-1 text-secondary"></i>
+                            {{ log.timestamp.strftime('%Y-%m-%d %H:%M') }}
+                        </td>
+                        <td>{{ "%.1f" | format(log.location_score) }}</td>
+                        <td>{{ "{:,}".format(log.square_footage | int) }} sqft</td>
+                        <td>{{ "%.1f" | format(log.crime_rate) }}</td>
+                        <td>${{ "{:,}".format(log.price_per_sqft | int) }}</td>
+                        <td>{{ "%.1f" | format(log.macroeconomic_index) }}</td>
+                        <td class="text-center">
+                            {% if log.predicted_rating == 'Good' %}
+                                <span class="badge bg-success bg-opacity-25 text-success border border-success border-opacity-25 px-3 py-1 rounded-pill fw-semibold">Good</span>
+                            {% elif log.predicted_rating == 'Fair' %}
+                                <span class="badge bg-warning bg-opacity-25 text-warning border border-warning border-opacity-25 px-3 py-1 rounded-pill fw-semibold">Fair</span>
+                            {% else %}
+                                <span class="badge bg-danger bg-opacity-25 text-danger border border-danger border-opacity-25 px-3 py-1 rounded-pill fw-semibold">Poor</span>
+                            {% endif %}
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        {% else %}
+        <div class="text-center py-5">
+            <div class="fs-1 text-secondary opacity-25 mb-3"><i class="fa-solid fa-folder-open"></i></div>
+            <h5 class="fw-semibold text-secondary">No records found</h5>
+            <p class="text-muted small col-md-6 mx-auto mb-4">You haven't checked any properties yet. Head back to the Predictor to log your first valuation.</p>
+            <a href="{{ url_for('home') }}" class="btn btn-outline-primary btn-sm px-4 rounded-pill">Run Predictor Now</a>
+        </div>
+        {% endif %}
+    </div>
+
+</div>
+{% endblock %}

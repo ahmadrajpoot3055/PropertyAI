@@ -1,0 +1,115 @@
+{% extends "base.html" %}
+
+{% block title %}Investment Rating Result - Smart Predictor{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center fade-in">
+    <div class="col-lg-8">
+        
+        <div class="glass-card">
+            
+            <h2 class="card-title text-center mb-4">
+                <i class="fa-solid fa-square-poll-vertical text-primary me-2"></i>Analysis Report
+            </h2>
+
+            <!-- Main Recommendation Card -->
+            <div class="result-header-card">
+                <p class="text-secondary mb-2 text-uppercase tracking-wider small fw-semibold">Calculated Investment Rating</p>
+                <div class="my-4">
+                    {% if prediction == 'Good' %}
+                        <span class="badge-rating badge-good">
+                            <i class="fa-solid fa-circle-check me-2"></i>Good Investment
+                        </span>
+                    {% elif prediction == 'Fair' %}
+                        <span class="badge-rating badge-fair">
+                            <i class="fa-solid fa-circle-minus me-2"></i>Fair Investment
+                        </span>
+                    {% else %}
+                        <span class="badge-rating badge-poor">
+                            <i class="fa-solid fa-triangle-exclamation me-2"></i>Poor Investment
+                        </span>
+                    {% endif %}
+                </div>
+                
+                <p class="text-secondary col-md-10 mx-auto mt-3 mb-0">
+                    {% if prediction == 'Good' %}
+                        This property represents a high-potential asset. It scores well across location, safety, and price parameters, making it an excellent addition to your portfolio.
+                    {% elif prediction == 'Fair' %}
+                        The property is an average investment risk. It offers balanced metrics, but may have minor drawbacks (e.g., higher pricing or mediocre macroeconomic strength). Exercise normal due diligence.
+                    {% else %}
+                        This property carries substantial risk. Key metrics such as safety, price per square foot, or location features are unfavorable under current market dynamics. Proceed with extreme caution.
+                    {% endif %}
+                </p>
+            </div>
+
+            <!-- Detailed Submitted Metrics Section -->
+            <h4 class="fw-bold mb-3"><i class="fa-solid fa-sliders text-secondary me-2"></i>Submitted Metrics</h4>
+            <div class="row g-3 mb-5">
+                <!-- Location Score -->
+                <div class="col-6 col-md-4">
+                    <div class="metric-card">
+                        <div class="metric-value">{{ "%.1f" | format(inputs.location_score) }}</div>
+                        <div class="metric-label">Location Score</div>
+                    </div>
+                </div>
+                <!-- Square Footage -->
+                <div class="col-6 col-md-4">
+                    <div class="metric-card">
+                        <div class="metric-value">{{ "{:,}".format(inputs.square_footage | int) }}</div>
+                        <div class="metric-label">Sq Footage</div>
+                    </div>
+                </div>
+                <!-- Crime Rate -->
+                <div class="col-6 col-md-4">
+                    <div class="metric-card">
+                        <div class="metric-value">{{ "%.1f" | format(inputs.crime_rate) }}</div>
+                        <div class="metric-label">Crime Rate</div>
+                    </div>
+                </div>
+                <!-- Price per Sqft -->
+                <div class="col-6 col-md-4">
+                    <div class="metric-card">
+                        <div class="metric-value">${{ "{:,}".format(inputs.price_per_sqft | int) }}</div>
+                        <div class="metric-label">Price / Sqft</div>
+                    </div>
+                </div>
+                <!-- Macroeconomic Index -->
+                <div class="col-6 col-md-4">
+                    <div class="metric-card">
+                        <div class="metric-value">{{ "%.1f" | format(inputs.macroeconomic_index) }}</div>
+                        <div class="metric-label">Macro Index</div>
+                    </div>
+                </div>
+                <!-- Simulated Total Cost -->
+                <div class="col-6 col-md-4">
+                    <div class="metric-card">
+                        <div class="metric-value">${{ "{:,}".format((inputs.square_footage * inputs.price_per_sqft) | int) }}</div>
+                        <div class="metric-label">Estimated Value</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Action buttons -->
+            <div class="d-flex flex-column flex-md-row justify-content-center gap-3">
+                <a href="{{ url_for('home') }}" class="btn btn-primary-grad px-4 py-2">
+                    <i class="fa-solid fa-rotate-left me-2"></i>Analyze Another Property
+                </a>
+                <a href="{{ url_for('dashboard') }}" class="btn btn-outline-secondary btn-custom-outline px-4 py-2 text-white border-secondary border-opacity-25 rounded-4 hover-glass">
+                    <i class="fa-solid fa-table-columns me-2"></i>View History Logs
+                </a>
+            </div>
+
+        </div>
+
+    </div>
+</div>
+
+<style>
+.hover-glass:hover {
+    background: rgba(255, 255, 255, 0.05);
+}
+.btn-custom-outline {
+    border-radius: 10px !important;
+}
+</style>
+{% endblock %}
